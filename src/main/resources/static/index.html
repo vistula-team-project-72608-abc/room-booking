@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Room Booking</h1>
+  </header>
+
+  <main>
+    <section class="schedule">
+      <div class="schedule-head">
+        <h2>Schedule</h2>
+        <label>Date <input type="date" id="scheduleDate"></label>
+      </div>
+      <p id="emptyMessage" hidden>No rooms yet. Add the first one.</p>
+      <div id="roomList"></div>
+    </section>
+
+    <aside>
+      <p id="message" role="status" hidden></p>
+
+      <form id="bookingForm">
+        <h2>Book a room</h2>
+        <label>Room <select id="bookingRoom" required></select></label>
+        <label>Your name <input id="customerName" maxlength="80" required></label>
+        <label>Date <input type="date" id="bookingDate" required></label>
+        <div class="times">
+          <label>From <input type="time" id="startTime" value="10:00" required></label>
+          <label>To <input type="time" id="endTime" value="11:00" required></label>
+        </div>
+        <button type="submit">Book room</button>
+      </form>
+
+      <form id="roomForm">
+        <h2>Add a room</h2>
+        <label>Name <input id="roomName" maxlength="60" required></label>
+        <label>Capacity <input type="number" id="roomCapacity" min="1" max="1000" value="6" required></label>
+        <button type="submit">Add room</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
